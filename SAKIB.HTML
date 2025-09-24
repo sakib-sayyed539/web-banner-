@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy food - Food Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .food-card:hover {
+            transform: translateY(-4px);
+            transition: transform 0.2s ease;
+        }
+        .restaurant-card {
+            transition: all 0.2s ease;
+        }
+        .restaurant-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        img{
+            /* padding: 50%; */
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header with navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-lg">E</span>
+                    </div>
+                <h1 class="text-xl font-bold text-orange-500">Easy food</h1>
+                </div>
+                
+                <div class="flex-1 mx-6">
+                    <div class="relative">
+                        <input type="text" placeholder="Search for restaurants or food..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-300">
+                        <button class="absolute right-2 top-2 bg-orange-500 text-white p-1 rounded-full">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-orange-500">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-orange-500 relative">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Location Banner -->
+    <div class="bg-orange-50 border-b border-orange-200">
+        <div class="container mx-auto px-4 py-3 flex items-center">
+            <i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>
+            <span class="text-sm font-medium">Delivering to: <span class="font-semibold">Vaishali nagar, Ajmer</span></span>
+            <button class="ml-2 text-orange-500 text-sm font-medium">Change</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- Hero Banner -->
+        <div class="mb-8 rounded-xl overflow-hidden">
+            <img src="e:\sakib.javaweb\fast-food-logo-concept-free-vector.jpg" 
+                 alt="Food delivery promotional banner featuring various cuisines and a delivery rider" 
+                 class="w-full h-70 object-cover">
+        </div>
+
+        <!-- Restaurant Categories -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">What's on your mind?</h2>
+            <div class="flex space-x-6 overflow-x-auto pb-4">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-md p-2 mb-2">
+                        <img  src="e:\sakib.javaweb\pizza.jpeg" 
+                             alt="Pizza icon with cheesy slice" class="w-full h-full object-contain padding 50%">
+                    </div>
+                    <span class="text-sm font-medium">Pizza</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-md p-2 mb-2">
+                        <img src="e:\sakib.javaweb\burger.jpeg" 
+                             alt="Burger icon with lettuce and tomato" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-sm font-medium">Burgers</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-md p-2 mb-2">
+                        <img src="e:\sakib.javaweb\download.jpeg" 
+                             alt="Biryani icon in traditional clay pot" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-sm font-medium">Biryani</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-md p-2 mb-2 overflow-hidden">
+                        <img src="e:\sakib.javaweb\download (2).jpeg" 
+                             alt="Chinese noodles in a bowl with chopsticks" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-sm font-medium">Chinese</span>
+                </div>
+                <div class="flex flex-col items-center overflow-hidden">
+                    <div class="w-16 h-16 bg-white rounded-full shadow-md p-2 mb-2">
+                        <img src="e:\sakib.javaweb\download (1).jpeg" 
+                             alt="South Indian dosa on banana leaf with chutney" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-sm font-medium">South Indian</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Restaurants -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">Top restaurants in your area</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Restaurant 1 -->
+                <div class="bg-white rounded-xl shadow-md restaurant-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\download (4).jpeg" 
+                         alt="McDonald's restaurant exterior with iconic golden arches" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">McDonald's</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded mr-2">4.2 ★</span>
+                            <span class="text-gray-500 text-sm">25-30 mins</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">Burgers, Fast Food, Beverages</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">₹150 for two</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant 2 -->
+                <div class="bg-white rounded-xl shadow-md restaurant-card overflow-hidden">
+                    <img src=" e:\sakib.javaweb\download (3).png" 
+                         alt="Domino's Pizza restaurant with stacked pizza boxes" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Domino's Pizza</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded mr-2">4.5 ★</span>
+                            <span class="text-gray-500 text-sm">20-25 mins</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">Pizzas, Sides, Desserts</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">₹300 for two</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant 3 -->
+                <div class="bg-white rounded-xl shadow-md restaurant-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\download (3).jpeg" 
+                         alt="KFC restaurant featuring Colonel Sanders portrait" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">KFC</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded mr-2">4.0 ★</span>
+                            <span class="text-gray-500 text-sm">30-35 mins</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">Fried Chicken, Burgers, Rice Bowls</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">₹400 for two</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant 4 -->
+                <div class="bg-white rounded-xl shadow-md restaurant-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\download (5).jpeg" 
+                         alt="Local biryani restaurant with traditional Indian decor" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Biryani Blues</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 rounded mr-2">4.3 ★</span>
+                            <span class="text-gray-500 text-sm">35-40 mins</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">Biryani, Kebabs, Indian</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">₹500 for two</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Items -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-4">Popular dishes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Food Item 1 -->
+                <div class="bg-white rounded-lg shadow-md food-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\download (6).jpeg" 
+                         alt="Juicy beef burger with fresh lettuce, tomato, and cheese" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold mb-2">Classic Beef Burger</h3>
+                        <p class="text-gray-600 text-sm mb-3">Juicy beef patty with fresh veggies and special sauce</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹150</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Item 2 -->
+                <div class="bg-white rounded-lg shadow-md food-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\download (7).jpeg" 
+                         alt="Cheesy pepperoni pizza with golden brown crust" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold mb-2">Pepperoni Pizza</h3>
+                        <p class="text-gray-600 text-sm mb-3">Classic pizza with mozzarella and spicy pepperoni</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹300</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Item 3 -->
+                <div class="bg-white rounded-lg shadow-md food-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\images.jpeg" 
+                         alt="Crispy fried chicken bucket with side of coleslaw" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold mb-2">Crispy Chicken Bucket</h3>
+                        <p class="text-gray-600 text-sm mb-3">8 pieces of crispy fried chicken with secret recipe</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹450</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Item 4 -->
+                <div class="bg-white rounded-lg shadow-md food-card overflow-hidden">
+                    <img src="e:\sakib.javaweb\download (9).jpeg" 
+                         alt="Hyderabadi biryani in traditional clay pot with raita" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold mb-2">Hyderabadi Biryani</h3>
+                        <p class="text-gray-600 text-sm mb-3">Fragrant basmati rice with tender chicken and spices</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">₹250</span>
+                            <button class="bg-orange-500 text-white px-3 py-1 rounded text-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4"></h3>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">About us</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Contact us</a></li>
+                        <li><a href="#" class="hover:text-white"></a></li>
+                        <li><a href="#" class="hover:text-white"></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white"></a></li>
+                        <li><a href="#" class="hover:text-white"></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg z-50 transform translate-x-full transition-transform">
+        <div class="p-4 border-b">
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl font-bold"> Cart</h2>
+                <button id="close-cart" class="text-gray-500"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="p-4">
+            <div id="cart-items" class="mb-4">
+                <!-- Cart items will be added here -->
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between mb-4">
+                    <span class="font-semibold">Total:</span>
+                    <span id="cart-total" class="font-bold">₹0</span>
+                </div>
+                <button class="w-full bg-orange-500 text-white py-3 rounded font-semibold">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple cart functionality
+        let cart = [];
+        let cartCount = 0; // Initial cart count
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const foodCard = this.closest('.food-card');
+                const name = foodCard.querySelector('h3').textContent;
+                const price = parseFloat(foodCard.querySelector('.font-bold.text-lg').textContent.replace('₹', ''));
+                const image = foodCard.querySelector('img').src;
+                
+                // Add to cart
+                cart.push({ name, price, image, quantity: 1 });
+                cartCount++;
+                
+                // Update cart badge
+                document.querySelector('.fa-shopping-cart').nextElementSibling.textContent = cartCount;
+                
+                // Show confirmation
+                alert(`${name} added to cart!`);
+            });
+        });
+
+        // Cart sidebar toggle
+        document.querySelector('.fa-shopping-cart').closest('button').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').style.transform = 'translateX(0)';
+            updateCartDisplay();
+        });
+
+        document.getElementById('close-cart').addEventListener('click', function() {
+            document.getElementById('cart-sidebar').style.transform = 'translateX(100%)';
+        });
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                cartItems.innerHTML += `
+                    <div class="flex items-center mb-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded mr-3">
+                        <div class="flex-1">
+                            <h4 class="font-medium">${item.name}</h4>
+                            <p class="text-gray-600">₹${item.price} x ${item.quantity}</p>
+                        </div>
+                        <button class="text-red-500 remove-item" data-name="${item.name}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartTotal.textContent = `₹${total}`;
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const name = this.getAttribute('data-name');
+                    cart = cart.filter(item => item.name !== name);
+                    cartCount--;
+                    document.querySelector('.fa-shopping-cart').nextElementSibling.textContent = cartCount;
+                    updateCartDisplay();
+                });
+            });
+        }
+    </script>
+</body>
+</html>
